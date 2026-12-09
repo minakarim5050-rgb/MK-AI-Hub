@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Hub — موسوعة ومستودع الذكاء الاصطناعي الشامل</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Plus Jakarta Sans"', 'sans-serif'],
+            latin: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F6F3EC',
+            card: '#FFFDF9',
+            ink: '#0A1530',
+            emeraldBrand: '#037A50',
+            emeraldLight: '#E7F5EF',
+            borderWarm: '#E0D9C8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass-hero {
+      background: radial-gradient(circle at 15% 20%, rgba(3, 122, 80, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(10, 21, 48, 0.08), transparent 45%);
+    }
+    .dark .glass-hero {
+      background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.18), transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.08), transparent 45%);
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-card/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-borderWarm dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ink to-slate-800 dark:from-emeraldBrand dark:to-emerald-700 text-white flex items-center justify-center font-latin font-extrabold text-base shadow-sm ring-1 ring-black/10">
+            MK
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight font-latin">MK Hub</span>
+              <span id="connection-badge" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                <span>بيانات محلية</span>
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">موسوعة ومستودع الذكاء الاصطناعي الشامل</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1 bg-paper/90 dark:bg-slate-800/80 p-1 rounded-xl border border-borderWarm dark:border-slate-700" id="desktop-nav">
+          <button data-tab="directory" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-ink text-white dark:bg-emeraldBrand">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>الموسوعة</span>
+          </button>
+          <button data-tab="departments" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-ink">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>الأقسام</span>
+          </button>
+          <button data-tab="paths" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-ink">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span>المسارات</span>
+          </button>
+          <button data-tab="prompts" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-ink">
+            <i data-lucide="terminal" class="w-4 h-4"></i>
+            <span>مكتبة Prompts</span>
+          </button>
+          <button data-tab="bookmarks" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-ink">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+            <span>شنطتي</span>
+            <span id="bookmark-count" class="text-[11px] px-1.5 py-0.2 rounded-full bg-emeraldBrand text-white font-latin">0</span>
+          </button>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://wa.me/201141877456?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D9%86%D8%A7%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%A8%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%85%D9%86%20MK%20Hub" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-semibold shadow-sm transition" title="تواصل واتساب مع مينا كريم - 01141877456">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">واتساب مينا</span>
+          </a>
+          <button id="btn-open-submit" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emeraldBrand hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span class="hidden lg:inline">اقترح أداة</span>
+          </button>
+          <button id="btn-open-supabase" title="إعدادات ربط Supabase" class="p-2 rounded-xl border border-borderWarm dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <i data-lucide="database" class="w-4 h-4 text-emeraldBrand"></i>
+          </button>
+          <button id="btn-theme-toggle" title="تبديل المظهر" class="p-2 rounded-xl border border-borderWarm dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div class="flex md:hidden items-center gap-1.5 pb-3 overflow-x-auto no-scrollbar" id="mobile-nav">
+        <button data-tab="directory" class="nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-ink text-white dark:bg-emeraldBrand">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i><span>الموسوعة</span>
+        </button>
+        <button data-tab="departments" class="nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-borderWarm dark:border-slate-700">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i><span>الأقسام</span>
+        </button>
+        <button data-tab="paths" class="nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-borderWarm dark:border-slate-700">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i><span>المسارات</span>
+        </button>
+        <button data-tab="prompts" class="nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-borderWarm dark:border-slate-700">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i><span>Prompts</span>
+        </button>
+        <button data-tab="bookmarks" class="nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-borderWarm dark:border-slate-700">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i><span>شنطتي (<span id="bookmark-count-mobile">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 space-y-6">
+
+    <!-- Hero Banner + KPI Strip -->
+    <section class="glass-hero bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldLight dark:bg-emerald-950/60 text-emeraldBrand dark:text-emerald-300 text-xs font-semibold border border-emeraldBrand/20">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>دليل شامل للأدوات والكورسات والأتمتة</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink dark:text-white leading-snug">
+            كل ما تحتاجه في عالم الذكاء الاصطناعي.. في مكان واحد
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            استكشف أفضل أدوات الويب وتطبيقات الموبايل، خرائط الأدوات حسب قسمك الوظيفي، مسارات التعلم من الصفر للاحتراف، ومكتبة أوامر Prompts جاهزة للتطبيق الفوري.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-2.5">
+            <button id="btn-hero-chat" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldBrand hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>اسأل مساعد MK الذكي</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-96">
+          <div class="bg-white/90 dark:bg-slate-800/80 border border-borderWarm dark:border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="stat-resources" class="text-xl font-extrabold font-latin leading-none">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">أداة وكورس</div>
+            </div>
+          </div>
+          <div class="bg-white/90 dark:bg-slate-800/80 border border-borderWarm dark:border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emeraldLight dark:bg-emerald-900/30 text-emeraldBrand dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="stat-departments" class="text-xl font-extrabold font-latin leading-none">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">أقسام وظيفية</div>
+            </div>
+          </div>
+          <div class="bg-white/90 dark:bg-slate-800/80 border border-borderWarm dark:border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="route" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="stat-paths" class="text-xl font-extrabold font-latin leading-none">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">مسارات تعلم</div>
+            </div>
+          </div>
+          <div class="bg-white/90 dark:bg-slate-800/80 border border-borderWarm dark:border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+              <i data-lucide="terminal-square" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="stat-prompts" class="text-xl font-extrabold font-latin leading-none">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">أوامر جاهزة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: DIRECTORY -->
+    <section id="tab-directory" class="tab-panel space-y-5">
+      <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5"></i>
+            <input id="search-input" type="text" placeholder="ابحث عن أداة، كورس، تطبيق موبايل، أو استخدام (مثال: Excel، صور، فواتير)..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="filter-category" class="w-full px-3 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+              <option value="all">كل التصنيفات</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="filter-language" class="w-full px-3 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+              <option value="all">كل اللغات</option>
+              <option value="ar">عربي فقط</option>
+              <option value="en">إنجليزي</option>
+              <option value="both">عربي وإنجليزي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2" id="type-chips">
+            <button data-type="all" class="type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-emeraldBrand transition">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i><span>الكل</span>
+            </button>
+            <button data-type="top10" class="type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand transition">
+              <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-500"></i><span>Top 10</span>
+            </button>
+            <button data-type="tool" class="type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand transition">
+              <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-500"></i><span>أدوات الويب</span>
+            </button>
+            <button data-type="mobile_app" class="type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand transition">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5 text-purple-500"></i><span>تطبيقات الموبايل</span>
+            </button>
+            <button data-type="course" class="type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand transition">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-600"></i><span>الكورسات</span>
+            </button>
+            <button data-type="automation_tool" class="type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand transition">
+              <i data-lucide="workflow" class="w-3.5 h-3.5 text-emeraldBrand"></i><span>الأتمتة</span>
+            </button>
+          </div>
+          <span id="results-count" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+        </div>
+      </div>
+
+      <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: DEPARTMENTS (2-Column Master-Detail) -->
+    <section id="tab-departments" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-4 bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
+          <div class="px-1">
+            <h2 class="text-base font-bold">الأقسام الوظيفية</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">اختر قسمك لعرض باقة الأدوات المخصصة</p>
+          </div>
+          <div id="departments-pills" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0"></div>
+        </div>
+        <div id="department-detail" class="lg:col-span-8 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LEARNING PATHS -->
+    <section id="tab-paths" class="tab-panel hidden space-y-6">
+      <div id="paths-container" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 4: PROMPTS VAULT -->
+    <section id="tab-prompts" class="tab-panel hidden space-y-5">
+      <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emeraldLight dark:bg-emerald-900/30 text-emeraldBrand flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold">مكتبة الـ Prompts الجاهزة</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">أوامر احترافية مجربة جاهزة للنسخ والتطبيق الفوري</p>
+          </div>
+        </div>
+        <div class="relative sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+          <input id="prompt-search" type="text" placeholder="ابحث في الأوامر..." class="w-full pr-9 pl-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand" />
+        </div>
+      </div>
+      <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 5: BOOKMARKS -->
+    <section id="tab-bookmarks" class="tab-panel hidden space-y-5">
+      <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="bookmark-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold">شنطة أدواتي (My Stack)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">كل الأدوات والكورسات التي حفظتها للرجوع إليها سريعاً</p>
+          </div>
+        </div>
+        <button id="btn-clear-bookmarks" class="inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 font-semibold transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>مسح الكل</span>
+        </button>
+      </div>
+      <div id="bookmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Mina Karim Contact & Links Footer -->
+  <footer class="border-t border-borderWarm dark:border-slate-800 bg-card dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="bg-paper dark:bg-slate-800/70 border border-borderWarm dark:border-slate-700 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ink to-slate-800 dark:from-emeraldBrand dark:to-emerald-700 text-white flex items-center justify-center font-latin font-extrabold text-lg shrink-0">
+            MK
+          </div>
+          <div>
+            <div class="font-bold text-base text-ink dark:text-white">مينا كريم — Mina Karim</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">حلول الذكاء الاصطناعي، الأتمتة، والاستشارات المالية والأنظمة — تواصل معنا لتنفيذ مشروعك</p>
+            <div class="text-xs font-latin font-semibold text-emeraldBrand mt-1" dir="ltr">01141877456</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+          <a href="https://wa.me/201141877456?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D9%86%D8%A7%20%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D9%86%20MK%20Hub" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>واتساب: 01141877456</span>
+          </a>
+          <a href="https://mshubdigital.com/en/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink hover:bg-slate-800 dark:bg-emeraldBrand text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>موقع MS.HUB</span>
+          </a>
+          <a href="https://www.facebook.com/share/p/198imoUDuB/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#1565D8] text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+            <span>فيسبوك</span>
+          </a>
+        </div>
+      </div>
+      <div class="text-center text-[11px] text-slate-400 mt-5">
+        MK Hub — موسوعة الذكاء الاصطناعي الشاملة • مدعوم بـ Supabase
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Bar -->
+  <div id="compare-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-ink dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-4 max-w-[95vw]">
+    <div class="flex items-center gap-2 text-sm font-medium">
+      <i data-lucide="scale" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span>المقارنة (<span id="compare-count">0</span>/3):</span>
+      <span id="compare-names" class="text-emerald-300 text-xs truncate max-w-[180px] sm:max-w-xs"></span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-open-compare" class="px-3.5 py-1.5 rounded-xl bg-emeraldBrand hover:bg-emerald-600 text-xs font-bold transition">قارن الآن</button>
+      <button id="btn-clear-compare" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs transition">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Compare -->
+  <div id="modal-compare" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-borderWarm dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="scale" class="w-5 h-5 text-emeraldBrand"></i>
+          <span>مقارنة الأدوات المختارة</span>
+        </h3>
+        <button data-close-modal="modal-compare" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="compare-table-container" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Supabase Config -->
+  <div id="modal-supabase" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-borderWarm dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-emeraldBrand"></i>
+          <span>إعدادات اتصال Supabase</span>
+        </h3>
+        <button data-close-modal="modal-supabase" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        الموقع متصل تلقائياً بمشروع Supabase الخاص بك. يمكنك تعديل الرابط أو المفتاح العام هنا إذا أردت التبديل لمشروع آخر.
+      </p>
+      <form id="supabase-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Supabase Project URL</label>
+          <input id="input-sb-url" type="url" placeholder="https://your-project.supabase.co" class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm font-latin" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Supabase Publishable / Anon Key</label>
+          <input id="input-sb-key" type="text" placeholder="sb_publishable_..." class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm font-latin" required />
+        </div>
+        <div class="flex items-center justify-between pt-2 gap-2">
+          <button type="button" id="btn-reset-sb" class="px-3 py-2 rounded-xl border border-borderWarm dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">الوضع المحلي</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldBrand hover:bg-emerald-700 text-white text-sm font-semibold">حفظ واتصال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Submit Tool -->
+  <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-borderWarm dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-emeraldBrand"></i>
+          <span>اقترح أداة أو كورس للموسوعة</span>
+        </h3>
+        <button data-close-modal="modal-submit" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="submit-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">اسم الأداة / الكورس</label>
+          <input id="sub-name" type="text" required class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">الرابط (URL)</label>
+          <input id="sub-url" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm font-latin" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">النوع</label>
+          <select id="sub-type" class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm">
+            <option value="tool">أداة ذكاء اصطناعي</option>
+            <option value="course">كورس تعليمي</option>
+            <option value="mobile_app">تطبيق موبايل</option>
+            <option value="automation_tool">أداة أتمتة</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">ملاحظات أو وصف مختصر</label>
+          <textarea id="sub-notes" rows="2" class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldBrand hover:bg-emerald-700 text-white text-sm font-semibold">إرسال الاقتراح</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Smart AI Assistant Chatbot (Draggable & Hideable) -->
+  <div id="chat-launcher-wrap" class="fixed bottom-6 left-6 z-50 flex items-center gap-1.5 select-none touch-none" style="cursor: grab;">
+    <button id="btn-hide-chat-launcher" title="إخفاء أيقونة المساعد" class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 text-slate-500 hover:text-red-500 border border-borderWarm dark:border-slate-700 shadow-md flex items-center justify-center text-xs transition" aria-label="إخفاء المساعد">
+      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+    </button>
+    <button id="btn-toggle-chat" class="relative group flex items-center gap-2.5 pl-4 pr-2.5 py-2 rounded-full bg-gradient-to-l from-emeraldBrand to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white shadow-2xl ring-4 ring-emeraldBrand/20 transition-transform active:scale-95">
+      <span class="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm">
+        <span class="absolute inset-0 rounded-full bg-emerald-300/30 animate-ping"></span>
+        <svg viewBox="0 0 24 24" class="w-5 h-5 relative z-10 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+          <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+        </svg>
+      </span>
+      <div class="text-right leading-tight">
+        <div class="text-xs sm:text-sm font-bold">مساعد MK</div>
+        <div class="text-[10px] text-emerald-100">اسأل أو حركني</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Restore Pill when hidden -->
+  <button id="btn-restore-chat" class="hidden fixed bottom-6 left-0 z-50 px-3 py-2 rounded-r-xl bg-emeraldBrand text-white text-xs font-bold shadow-lg flex items-center gap-1.5 hover:pl-4 transition-all">
+    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+    <span>المساعد</span>
+  </button>
+
+  <div id="chat-window" class="hidden fixed bottom-24 left-4 sm:left-6 z-50 w-[92vw] sm:w-96 max-h-[75vh] bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+    <!-- Chat Header -->
+    <div class="bg-ink dark:bg-slate-800 text-white px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emeraldBrand flex items-center justify-center">
+          <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="font-bold text-sm">مساعد MK Hub الذكي</div>
+          <div class="text-[11px] text-emerald-300">يرشح لك الأدوات أو يوصلك بمينا كريم</div>
+        </div>
+      </div>
+      <button id="btn-close-chat" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-paper/50 dark:bg-slate-950/50 text-xs sm:text-sm"></div>
+
+    <!-- Quick Chips -->
+    <div id="chat-quick-chips" class="px-3 py-2 border-t border-borderWarm/60 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-card dark:bg-slate-900">
+      <button data-chat-q="شغلي في الحسابات والـ Excel" class="shrink-0 px-2.5 py-1 rounded-full bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-[11px] font-semibold hover:border-emeraldBrand">حسابات وExcel</button>
+      <button data-chat-q="عايز أعمل أتمتة للشغل والفواتير" class="shrink-0 px-2.5 py-1 rounded-full bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-[11px] font-semibold hover:border-emeraldBrand">أتمتة وفواتير</button>
+      <button data-chat-q="تسويق وتصميم صور وفيديو" class="shrink-0 px-2.5 py-1 rounded-full bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-[11px] font-semibold hover:border-emeraldBrand">تسويق وتصميم</button>
+      <button data-chat-q="عايز أتعلم AI من الصفر" class="shrink-0 px-2.5 py-1 rounded-full bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-[11px] font-semibold hover:border-emeraldBrand">تعلم من الصفر</button>
+      <button data-chat-q="عندي شغل ومحتاج تنفيذ مع مينا" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldLight text-emeraldBrand border border-emeraldBrand/30 text-[11px] font-bold">محتاج تنفيذ شغل</button>
+    </div>
+
+    <!-- Chat Input -->
+    <form id="chat-form" class="p-3 border-t border-borderWarm dark:border-slate-800 bg-card dark:bg-slate-900 flex items-center gap-2">
+      <input id="chat-input" type="text" placeholder="اكتب نشاطك أو احتياجك هنا..." class="flex-1 px-3 py-2 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand" />
+      <button type="submit" class="p-2.5 rounded-xl bg-emeraldBrand hover:bg-emerald-700 text-white transition shrink-0">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-6 z-50 bg-ink dark:bg-emeraldBrand text-white px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2"></div>
+
+  <script>
+    const SEED_DATA = {"categories": [{"slug": "writing-productivity", "name_ar": "الكتابة والإنتاجية", "name_en": "Writing & Productivity", "icon": "pen-tool", "sort_order": "1) ON CONFLICT (slug"}, {"slug": "image-design", "name_ar": "التصميم وتوليد الصور", "name_en": "Image & Design", "icon": "image", "sort_order": "2) ON CONFLICT (slug"}, {"slug": "audio-video", "name_ar": "الصوت والفيديو والاجتماعات", "name_en": "Audio, Video & Meetings", "icon": "mic", "sort_order": "3) ON CONFLICT (slug"}, {"slug": "presentations", "name_ar": "العروض التقديمية", "name_en": "Presentations", "icon": "presentation", "sort_order": "4) ON CONFLICT (slug"}, {"slug": "search-research", "name_ar": "البحث الذكي والمصادر", "name_en": "Search & Research", "icon": "search", "sort_order": "5) ON CONFLICT (slug"}, {"slug": "automation-erp", "name_ar": "الأتمتة والأنظمة (Automation & ERP)", "name_en": "Automation & ERP", "icon": "workflow", "sort_order": "6) ON CONFLICT (slug"}, {"slug": "courses-beginners", "name_ar": "كورسات للمبتدئين", "name_en": "Beginner Courses", "icon": "graduation-cap", "sort_order": "7) ON CONFLICT (slug"}, {"slug": "courses-arabic", "name_ar": "كورسات ومصادر عربية", "name_en": "Arabic Courses", "icon": "book-open", "sort_order": "8) ON CONFLICT (slug"}, {"slug": "courses-pro", "name_ar": "مسارات الاحتراف والبرمجة", "name_en": "Pro & Dev Courses", "icon": "code", "sort_order": "9) ON CONFLICT (slug"}, {"slug": "platforms-aggregators", "name_ar": "منصات تجميع الأدوات والتعلم", "name_en": "AI Platforms & Aggregators", "icon": "layers", "sort_order": "10) ON CONFLICT (slug"}], "resources": [{"slug": "chatgpt", "title": "ChatGPT", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "كتابة نصوص، إجابات، تعليم، برمجة، تخطيط مشاريع محادثة ذكية جدًا", "web_url": "https://chat.openai.com", "android_url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt", "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 1, "platform_name": null}, {"slug": "claude-ai", "title": "Claude AI", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "ممتاز في تحليل وتلخيص النصوص الطويلة وكتابة العقود والأكواد", "web_url": "https://claude.ai", "android_url": "https://play.google.com/store/search?q=Claude%20AI&c=apps", "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 4, "platform_name": null}, {"slug": "google-gemini", "title": "Google Gemini", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "قوي في البحث وتوليد الصور بحسب الوصف والتعديل عليها والربط مع جوجل", "web_url": "https://gemini.google.com", "android_url": "https://play.google.com/store/apps/details?id=com.google.android.apps.bard", "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 2, "platform_name": null}, {"slug": "microsoft-copilot", "title": "Microsoft Copilot", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "مساعد ذكي مدمج مع Windows وOffice (Word/Excel/PowerPoint)", "web_url": "https://copilot.microsoft.com", "android_url": "https://play.google.com/store/apps/details?id=com.microsoft.copilot", "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 3, "platform_name": null}, {"slug": "notion-ai", "title": "Notion AI", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "تحويل الصوت لنص، تلخيص وترتيب الملاحظات، وتنظيم العمل", "web_url": "https://www.notion.com/ai", "android_url": "https://play.google.com/store/apps/details?id=notion.id", "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 10, "platform_name": null}, {"slug": "perplexity-ai", "title": "Perplexity AI", "resource_type": "tool", "category_slug": "search-research", "short_desc": "تدور على معلومات ويطلعلك المصدر", "web_url": "https://www.perplexity.ai", "android_url": "https://play.google.com/store/apps/details?id=ai.perplexity.app", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "poe-ai", "title": "Poe AI", "resource_type": "tool", "category_slug": "platforms-aggregators", "short_desc": "يجمع العديد من أدوات ونماذج الذكاء الاصطناعي المختلفة في مكان واحد", "web_url": "https://poe.com", "android_url": "https://play.google.com/store/apps/details?id=com.quora.poe", "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 5, "platform_name": null}, {"slug": "grammarly-ai", "title": "Grammarly AI", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "تصلّح الأخطاء في الكلام وتعيد صياغته", "web_url": "https://www.grammarly.com", "android_url": "https://play.google.com/store/apps/details?id=com.grammarly.android.keyboard", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "jasper-ai", "title": "Jasper AI", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "تكتب محتوى تسويق", "web_url": "https://www.jasper.ai", "android_url": "https://play.google.com/store/search?q=Jasper%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "writesonic", "title": "Writesonic", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "تكتب إعلانات وكلام لمواقع", "web_url": "https://writesonic.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "rytr", "title": "Rytr", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "تكتب أي كلام بسرعة", "web_url": "https://rytr.me", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "quillbot", "title": "QuillBot", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "تغيّر صياغة الكلام أو تختصره", "web_url": "https://quillbot.com", "android_url": "https://play.google.com/store/search?q=QuillBot&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "midjourney", "title": "Midjourney", "resource_type": "tool", "category_slug": "image-design", "short_desc": "الأفضل في توليد الصور الإبداعية عالية الجودة", "web_url": "https://www.midjourney.com", "android_url": null, "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 8, "platform_name": null}, {"slug": "leonardo-ai", "title": "Leonardo AI", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تعمل صور وتعدّل عليها", "web_url": "https://leonardo.ai", "android_url": "https://play.google.com/store/search?q=Leonardo%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "adobe-firefly", "title": "Adobe Firefly", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تعمل صور بأدوات مجانية ومفتوحة", "web_url": "https://firefly.adobe.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "stable-diffusion", "title": "Stable Diffusion", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تقول للأداة تعملك صورة إزاي بالكلام", "web_url": "https://stability.ai", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "ideogram", "title": "Ideogram", "resource_type": "tool", "category_slug": "image-design", "short_desc": "شغل تصميم وصور", "web_url": "https://ideogram.ai", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "canva-ai", "title": "Canva AI", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تعمل تصاميم من غير ما تكون مصمم", "web_url": "https://www.canva.com", "android_url": "https://play.google.com/store/apps/details?id=com.canva.editor", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "microsoft-designer", "title": "Microsoft Designer", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تسجّل اجتماع ويتحول كتابة", "web_url": "https://designer.microsoft.com", "android_url": "https://play.google.com/store/apps/details?id=com.microsoft.designer", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "otter-ai", "title": "Otter.ai", "resource_type": "tool", "category_slug": "audio-video", "short_desc": "تحوّل صوت أو فيديو لكتابة وتعدّل عليه", "web_url": "https://otter.ai", "android_url": "https://play.google.com/store/apps/details?id=com.aisense.otter", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "descript", "title": "Descript", "resource_type": "tool", "category_slug": "audio-video", "short_desc": "تحوّل الكلام اللي بتقوله لكتابة", "web_url": "https://www.descript.com", "android_url": "https://play.google.com/store/search?q=Descript&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "whisper-openai", "title": "Whisper (OpenAI)", "resource_type": "tool", "category_slug": "audio-video", "short_desc": "يفرّغ الصوت كتابة لوحده", "web_url": "https://openai.com/research/whisper", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "sonix", "title": "Sonix", "resource_type": "tool", "category_slug": "audio-video", "short_desc": "تحوّل الكلام لكتابة وتظبطه", "web_url": "https://sonix.ai", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "trint", "title": "Trint", "resource_type": "tool", "category_slug": "audio-video", "short_desc": "تعمل عرض شغل جاهز تلقائي", "web_url": "https://trint.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "gamma", "title": "Gamma", "resource_type": "tool", "category_slug": "presentations", "short_desc": "تعمل عرض مرتب خطوة خطوة", "web_url": "https://gamma.app", "android_url": "https://play.google.com/store/search?q=Gamma%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "tome", "title": "Tome", "resource_type": "tool", "category_slug": "presentations", "short_desc": "تعمل عرض شغل منسّق وجاهز", "web_url": "https://tome.app", "android_url": "https://play.google.com/store/search?q=Tome%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "beautiful-ai", "title": "Beautiful.ai", "resource_type": "tool", "category_slug": "presentations", "short_desc": "تحوّل الكلام اللي كتبته لشرائح", "web_url": "https://www.beautiful.ai", "android_url": "https://play.google.com/store/search?q=Beautiful.ai&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "slidesai", "title": "SlidesAI", "resource_type": "tool", "category_slug": "presentations", "short_desc": "أكتر من شخص يشتغل على نفس العرض", "web_url": "https://slidesai.io", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "pitch", "title": "Pitch", "resource_type": "tool", "category_slug": "presentations", "short_desc": "تشيل الخلفية من الصور", "web_url": "https://pitch.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "remove-bg", "title": "Remove.bg", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تظبط صور المنتجات والخلفية", "web_url": "https://remove.bg", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "photoroom", "title": "PhotoRoom", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تعدّل صور المنتجات", "web_url": "https://www.photoroom.com", "android_url": "https://play.google.com/store/apps/details?id=com.photoroom.app", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "pixelcut", "title": "Pixelcut", "resource_type": "tool", "category_slug": "image-design", "short_desc": "تعدّل صور المنتجات", "web_url": "https://www.pixelcut.ai", "android_url": "https://play.google.com/store/apps/details?id=com.pixelcut.app", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "flowith", "title": "FLOWITH", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "لتنظيم الأفكار وإنشاء المحتوى", "web_url": "https://flowith.io/tryflowith", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "felo", "title": "FELO", "resource_type": "tool", "category_slug": "search-research", "short_desc": "ده AI Assistant للبحث والكتابة", "web_url": "https://felo.ai/ar/search", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "oceans-of-ai", "title": "Oceans of AI", "resource_type": "tool", "category_slug": "platforms-aggregators", "short_desc": "تطبيق موبايل يضم أكثر من 2500 أداة ذكاء اصطناعي في مكان واحد", "web_url": "https://apkpure.com/fa/oceans-of-ai-2500-ai-tools/in.blueplanetapps.oceansofai", "android_url": null, "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 7, "platform_name": null}, {"slug": "runway-synthesia", "title": "Runway / Synthesia", "resource_type": "tool", "category_slug": "audio-video", "short_desc": "تعديل الفيديوهات بالذكاء الاصطناعي وتحويل النص إلى فيديو", "web_url": "https://runwayml.com/", "android_url": null, "language": "en", "level": "all", "is_top_10": true, "top_10_rank": 9, "platform_name": null}, {"slug": "tinywow", "title": "TinyWow", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "أضخم مجموعة أدوات مجانية للتعديل على PDF وWord وJPG", "web_url": "https://tinywow.com/", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "genspark", "title": "Genspark", "resource_type": "tool", "category_slug": "platforms-aggregators", "short_desc": "محرك بحث ذكي يجمع أدوات AI متنوعة في مكان واحد", "web_url": "https://www.genspark.ai/", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "toolify", "title": "Toolify", "resource_type": "tool", "category_slug": "platforms-aggregators", "short_desc": "دليل ضخم يجمع آلاف أدوات الذكاء الاصطناعي المصنفة", "web_url": "https://www.toolify.ai/", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "buildify", "title": "Buildify", "resource_type": "tool", "category_slug": "writing-productivity", "short_desc": "منصة لإنشاء البرامج والتطبيقات بالذكاء الاصطناعي", "web_url": "https://buildify.dev/signin", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "picsart", "title": "PicsArt", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.picsart.studio", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "fotor", "title": "Fotor", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.everimaging.photoeffectstudio", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "remini", "title": "Remini", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.bigwinepot.nwdn.international", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "lensa-ai", "title": "Lensa AI", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.lensa.app", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "adobe-express", "title": "Adobe Express", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.adobe.spark.post", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "nightcafe", "title": "NightCafe", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.nightcafe.studio", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "imagine-ai", "title": "Imagine AI", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.vyro.imagine.art", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "dream-by-wombo", "title": "Dream by Wombo", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.womboai.wombo", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "starryai", "title": "StarryAI", "resource_type": "mobile_app", "category_slug": "image-design", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.starryai.starryai", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "veed", "title": "Veed", "resource_type": "mobile_app", "category_slug": "audio-video", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.veed.app", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "rev", "title": "Rev", "resource_type": "mobile_app", "category_slug": "audio-video", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.rev.revcorder", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "speechify", "title": "Speechify", "resource_type": "mobile_app", "category_slug": "audio-video", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.cliffweitzman.speechify2", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "voice-ai", "title": "Voice AI", "resource_type": "mobile_app", "category_slug": "audio-video", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/search?q=Voice%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "canva-presentations", "title": "Canva Presentations", "resource_type": "mobile_app", "category_slug": "presentations", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.canva.editor", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "prezi", "title": "Prezi", "resource_type": "mobile_app", "category_slug": "presentations", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.prezi.android", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "duolingo-max", "title": "Duolingo Max", "resource_type": "mobile_app", "category_slug": "search-research", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.duolingo", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "elicit", "title": "Elicit", "resource_type": "mobile_app", "category_slug": "search-research", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/search?q=Elicit%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "you-com", "title": "You.com", "resource_type": "mobile_app", "category_slug": "search-research", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/apps/details?id=com.you.app", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "phind", "title": "Phind", "resource_type": "mobile_app", "category_slug": "search-research", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/search?q=Phind&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "ask-ai", "title": "Ask AI", "resource_type": "mobile_app", "category_slug": "search-research", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/search?q=Ask%20AI&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "ai-chatbot", "title": "AI Chatbot", "resource_type": "mobile_app", "category_slug": "search-research", "short_desc": null, "web_url": null, "android_url": "https://play.google.com/store/search?q=AI%20Chatbot&c=apps", "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "zapier", "title": "Zapier", "resource_type": "automation_tool", "category_slug": "automation-erp", "short_desc": "يربط البرامج ببعض (بريد، جداول، CRM) لأتمتة المهام بدون كود", "web_url": "https://zapier.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "make", "title": "Make", "resource_type": "automation_tool", "category_slug": "automation-erp", "short_desc": "أتمتة متقدمة للبيانات والـ API وربطها بالذكاء الاصطناعي", "web_url": "https://www.make.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "power-automate", "title": "Power Automate", "resource_type": "automation_tool", "category_slug": "automation-erp", "short_desc": "أتمتة المهام والتقارير داخل بيئة Microsoft 365 وExcel", "web_url": "https://powerautomate.microsoft.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "ifttt", "title": "IFTTT", "resource_type": "automation_tool", "category_slug": "automation-erp", "short_desc": "أتمتة بسيطة وسريعة للأحداث اليومية", "web_url": "https://ifttt.com", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "n8n", "title": "n8n", "resource_type": "automation_tool", "category_slug": "automation-erp", "short_desc": "منصة أتمتة مفتوحة المصدر وقوية لبناء AI Workflows", "web_url": "https://n8n.io", "android_url": null, "language": "en", "level": "all", "is_top_10": false, "top_10_rank": null, "platform_name": null}, {"slug": "ai-for-everyone-andrew-ng", "title": "AI For Everyone – Andrew Ng", "resource_type": "course", "category_slug": "courses-beginners", "short_desc": "للمبتدئين بالكامل بدون برمجة — يشرح أساسيات الذكاء الاصطناعي وفكرته", "web_url": "https://www.coursera.org/learn/ai-for-everyone", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Coursera"}, {"slug": "machine-learning-andrew-ng", "title": "Machine Learning – Andrew Ng", "resource_type": "course", "category_slug": "courses-beginners", "short_desc": "مدخل قوي وأشهر كورس عالمي لتعلم الآلة من المفاهيم البسيطة", "web_url": "https://www.coursera.org/learn/machine-learning", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Coursera"}, {"slug": "ai-foundations-for-everyone-google", "title": "AI Foundations for Everyone (Google)", "resource_type": "course", "category_slug": "courses-beginners", "short_desc": "كورس مجاني من جوجل يعطي فكرة عامة ومبسطة جداً عن AI", "web_url": "https://ai.google/education/", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Google"}, {"slug": "introduction-to-ai-edx", "title": "Introduction to AI (edX)", "resource_type": "course", "category_slug": "courses-beginners", "short_desc": "يغطي مبادئ الذكاء الاصطناعي بدون تعقيد من جامعات عالمية", "web_url": "https://www.edx.org/learn/artificial-intelligence", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "edX"}, {"slug": "python-for-everybody-freecodecamp", "title": "Python for Everybody (freeCodeCamp)", "resource_type": "course", "category_slug": "courses-beginners", "short_desc": "تعلّم بايثون مجاناً — اللغة الأساسية للذكاء الاصطناعي", "web_url": "https://www.freecodecamp.org/learn/scientific-computing-with-python", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "freeCodeCamp"}, {"slug": "item", "title": "معسكر الذكاء الاصطناعي بالعربي", "resource_type": "course", "category_slug": "courses-arabic", "short_desc": "محتوى شامل باللغة العربية من الأساس لشرح الذكاء الاصطناعي", "web_url": "https://www.udemy.com/course/artificial-intelligence-bootcamp-ar/", "android_url": null, "language": "ar", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Udemy"}, {"slug": "python-ml", "title": "أكاديمية حسوب - Python و ML", "resource_type": "course", "category_slug": "courses-arabic", "short_desc": "دروس عربية مفهومة في Python وMachine Learning", "web_url": "https://academy.hsoub.com", "android_url": null, "language": "ar", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Hsoub Academy"}, {"slug": "ai", "title": "منصة رواق - دورات AI بالعربي", "resource_type": "course", "category_slug": "courses-arabic", "short_desc": "كورسات عربية عالية الجودة في الذكاء الاصطناعي", "web_url": "https://www.rwaq.org", "android_url": null, "language": "ar", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Rwaq"}, {"slug": "no-code-automation-ai", "title": "No-Code Automation + AI", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "أساسيات الأتمتة الذكية بأدوات Zapier وMake وIFTTT", "web_url": "https://www.coursera.org/learn/automation-ai", "android_url": null, "language": "en", "level": "intermediate", "is_top_10": false, "top_10_rank": null, "platform_name": "Coursera"}, {"slug": "ai-for-business-automation", "title": "AI for Business Automation", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "ربط AI مع البريد وأتمتة الاجتماعات والتقارير", "web_url": "https://www.udemy.com/course/ai-business-automation", "android_url": null, "language": "both", "level": "intermediate", "is_top_10": false, "top_10_rank": null, "platform_name": "Udemy"}, {"slug": "zapier-ai-workflow-crash-course", "title": "Zapier + AI Workflow Crash Course", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "دورة مجانية لإعداد أول أتمتة وربط التطبيقات مع AI", "web_url": "https://zapier.com/learn/automation", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "Zapier Academy"}, {"slug": "make-automation-ai-tutorial", "title": "Make Automation + AI Tutorial", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "سيناريوهات شغل جاهزة ودمج API مع AI مجاناً", "web_url": "https://www.make.com/en/academy/tutorials/automation", "android_url": null, "language": "en", "level": "intermediate", "is_top_10": false, "top_10_rank": null, "platform_name": "Make Academy"}, {"slug": "power-automate-ai-builder", "title": "Power Automate + AI Builder", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "أتمتة Forms وExcel وتحليل ملفات PDF تلقائياً", "web_url": "https://learn.microsoft.com/en-us/power-automate/ai-builder-intro", "android_url": null, "language": "en", "level": "intermediate", "is_top_10": false, "top_10_rank": null, "platform_name": "Microsoft Learn"}, {"slug": "cs50-introduction-to-computer-science", "title": "CS50 Introduction to Computer Science", "resource_type": "course", "category_slug": "courses-pro", "short_desc": "كورس هارفارد الشامل لأساسيات علوم الحاسب والبرمجة", "web_url": "https://www.edx.org/course/cs50s-introduction-to-computer-science", "android_url": null, "language": "en", "level": "beginner", "is_top_10": false, "top_10_rank": null, "platform_name": "edX"}, {"slug": "deep-learning-specialization", "title": "Deep Learning Specialization", "resource_type": "course", "category_slug": "courses-pro", "short_desc": "تخصص الشبكات العصبية والتعلم العميق من DeepLearning.AI", "web_url": "https://www.coursera.org/specializations/deep-learning", "android_url": null, "language": "en", "level": "advanced", "is_top_10": false, "top_10_rank": null, "platform_name": "Coursera"}, {"slug": "odoo-development-bootcamp", "title": "Odoo Development Bootcamp", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "تطوير وتخصيص أنظمة ERP مفتوحة المصدر باستخدام Odoo", "web_url": "https://www.udemy.com/course/odoo-development-bootcamp/", "android_url": null, "language": "en", "level": "advanced", "is_top_10": false, "top_10_rank": null, "platform_name": "Udemy"}, {"slug": "erp-systems-design-development", "title": "ERP Systems Design & Development", "resource_type": "course", "category_slug": "automation-erp", "short_desc": "تصميم وتطوير أنظمة تخطيط موارد المؤسسات ERP من الصفر", "web_url": "https://www.udemy.com/course/erp-systems-design-development/", "android_url": null, "language": "en", "level": "advanced", "is_top_10": false, "top_10_rank": null, "platform_name": "Udemy"}], "departments": [{"slug": "sales", "name_ar": "قسم المبيعات", "name_en": "Sales", "icon": "trending-up", "description": "عروض أسعار، متابعة عملاء، وتحليل السوق", "sort_order": 1}, {"slug": "accounting", "name_ar": "قسم الحسابات", "name_en": "Accounting & Finance", "icon": "calculator", "description": "تقارير مالية، تحليل أرقام، وشرح قيود", "sort_order": 2}, {"slug": "procurement", "name_ar": "قسم المشتريات", "name_en": "Procurement", "icon": "shopping-cart", "description": "طلبات شراء، مراسلات موردين، ومقارنة عروض", "sort_order": 3}, {"slug": "warehouse", "name_ar": "قسم المخازن", "name_en": "Warehouse & Inventory", "icon": "package", "description": "تقارير جرد، متابعة مخزون، وتنبيهات نقص", "sort_order": 4}, {"slug": "operations", "name_ar": "قسم العمليات والحركة", "name_en": "Operations", "icon": "truck", "description": "خطط تشغيل، توثيق إجراءات، وتفريغ اجتماعات", "sort_order": 5}, {"slug": "collections", "name_ar": "قسم التحصيل", "name_en": "Collections", "icon": "credit-card", "description": "رسائل تحصيل احترافية ومتابعة مستحقات", "sort_order": 6}, {"slug": "admin", "name_ar": "الإدارة والضيافة", "name_en": "Administration", "icon": "building", "description": "خطابات رسمية، تنظيم مهام، وإعلانات داخلية", "sort_order": 7}, {"slug": "hr", "name_ar": "الموارد البشرية (HR)", "name_en": "Human Resources", "icon": "users", "description": "سياسات، توصيف وظيفي، وفرز سير ذاتية", "sort_order": 8}, {"slug": "marketing", "name_ar": "التسويق الإلكتروني والتصميم", "name_en": "Marketing & Design", "icon": "megaphone", "description": "محتوى، سكريبتات، بوستات، وفيديوهات سريعة", "sort_order": 9}], "department_resources": [{"department_slug": "sales", "resource_slug": "chatgpt", "use_case_ar": "عروض أسعار، رسائل عملاء، ومتابعات", "is_mandatory": true}, {"department_slug": "sales", "resource_slug": "microsoft-copilot", "use_case_ar": "تقارير مبيعات وتحليل Excel", "is_mandatory": true}, {"department_slug": "sales", "resource_slug": "perplexity-ai", "use_case_ar": "بحث سريع عن السوق والعملاء", "is_mandatory": false}, {"department_slug": "sales", "resource_slug": "notion-ai", "use_case_ar": "تنظيم بيانات العملاء والمتابعات", "is_mandatory": true}, {"department_slug": "accounting", "resource_slug": "microsoft-copilot", "use_case_ar": "تحليل أرقام وتقارير مالية في Excel", "is_mandatory": true}, {"department_slug": "accounting", "resource_slug": "chatgpt", "use_case_ar": "شرح قيود ومراجعة تقارير", "is_mandatory": true}, {"department_slug": "accounting", "resource_slug": "notion-ai", "use_case_ar": "تنظيم مستندات مالية", "is_mandatory": true}, {"department_slug": "procurement", "resource_slug": "chatgpt", "use_case_ar": "طلبات شراء ومراسلات موردين", "is_mandatory": true}, {"department_slug": "procurement", "resource_slug": "claude-ai", "use_case_ar": "قراءة وتحليل عروض أسعار طويلة", "is_mandatory": false}, {"department_slug": "procurement", "resource_slug": "perplexity-ai", "use_case_ar": "بحث موردين وأسعار", "is_mandatory": false}, {"department_slug": "warehouse", "resource_slug": "microsoft-copilot", "use_case_ar": "تقارير مخزون وجرد على Excel", "is_mandatory": true}, {"department_slug": "warehouse", "resource_slug": "chatgpt", "use_case_ar": "صيغ تشغيل وتقارير جرد", "is_mandatory": true}, {"department_slug": "operations", "resource_slug": "chatgpt", "use_case_ar": "تنظيم خطط تشغيل وحركة", "is_mandatory": true}, {"department_slug": "operations", "resource_slug": "google-gemini", "use_case_ar": "بحث وحلول تشغيل سريعة", "is_mandatory": false}, {"department_slug": "collections", "resource_slug": "chatgpt", "use_case_ar": "صياغة رسائل تحصيل محترمة ومقنعة", "is_mandatory": true}, {"department_slug": "collections", "resource_slug": "microsoft-copilot", "use_case_ar": "جداول متابعة التحصيل على Excel", "is_mandatory": true}, {"department_slug": "admin", "resource_slug": "chatgpt", "use_case_ar": "كتابة خطابات وتنظيم مهام يومية", "is_mandatory": true}, {"department_slug": "admin", "resource_slug": "canva-ai", "use_case_ar": "تصميم إعلانات وإرشادات داخلية", "is_mandatory": false}, {"department_slug": "hr", "resource_slug": "chatgpt", "use_case_ar": "كتابة سياسات وتوصيف وظيفي", "is_mandatory": true}, {"department_slug": "hr", "resource_slug": "claude-ai", "use_case_ar": "قراءة CVs وملفات طويلة", "is_mandatory": false}, {"department_slug": "hr", "resource_slug": "grammarly-ai", "use_case_ar": "مراجعة وتصحيح اللغة الإنجليزية", "is_mandatory": false}, {"department_slug": "marketing", "resource_slug": "chatgpt", "use_case_ar": "أفكار محتوى وسكريبتات إعلانية", "is_mandatory": true}, {"department_slug": "marketing", "resource_slug": "canva-ai", "use_case_ar": "تصميم بوستات وعروض بصرية", "is_mandatory": true}, {"department_slug": "marketing", "resource_slug": "microsoft-designer", "use_case_ar": "تصميمات إعلانية بالذكاء الاصطناعي", "is_mandatory": false}], "learning_paths": [{"slug": "motive-employee-ai", "title_ar": "كورس الذكاء الاصطناعي للموظفين (من الصفر للاحتراف العملي)", "subtitle_ar": "تأهيل فرق العمل لاستخدام AI يومياً وتقليل وقت العمل 30–50%", "target_audience": "الموظفين والشركات", "difficulty": "beginner", "estimated_duration": "7 مراحل عملية"}, {"slug": "erp-ai-mastery", "title_ar": "مسار تصميم برامج و ERP باستخدام الذكاء الاصطناعي", "subtitle_ar": "مسار متكامل من أساسيات البرمجة حتى بناء أنظمة ERP وOdoo بالذكاء الاصطناعي", "target_audience": "المطورين ومحللي الأنظمة", "difficulty": "intermediate", "estimated_duration": "6 مراحل متكاملة"}], "path_steps": [{"path_slug": "motive-employee-ai", "step_order": 1, "title_ar": "المرحلة 1: الأساسيات (AI Awareness)", "goal_ar": "كسر الخوف وفهم الفرق بين ChatGPT وCopilot وGemini", "content_summary": "يعني إيه ذكاء اصطناعي وتطبيقات حقيقية في الشغل اليومي", "duration": "4 ساعات", "recommended_tools": ["ChatGPT", "Google Gemini"]}, {"path_slug": "motive-employee-ai", "step_order": 2, "title_ar": "المرحلة 2: استخدام AI في الشغل اليومي", "goal_ar": "الاعتماد على AI يومياً في الإيميلات وتلخيص PDF", "content_summary": "كتابة تقارير يومية، تلخيص فواتير، وتنظيم Task List", "duration": "1-2 يوم", "recommended_tools": ["ChatGPT", "Microsoft Copilot", "Notion AI"]}, {"path_slug": "motive-employee-ai", "step_order": 3, "title_ar": "المرحلة 3: AI لكل قسم وظيفي", "goal_ar": "تطبيق الأدوات حسب تخصص كل قسم (مبيعات، مخازن، حسابات، عمليات)", "content_summary": "عروض أسعار، تحليل مخزون، تفريغ اجتماعات، ومراجعة فواتير", "duration": "3 أيام", "recommended_tools": ["ChatGPT", "Power BI", "Otter.ai"]}, {"path_slug": "motive-employee-ai", "step_order": 4, "title_ar": "المرحلة 4: هندسة الأوامر (Prompt Engineering)", "goal_ar": "إتقان صياغة الأوامر الاحترافية وتجنب الأخطاء الشائعة", "content_summary": "تحويل سؤال عادي إلى أمر احترافي يخرج تقارير وجداول دقيقة", "duration": "1 يوم", "recommended_tools": ["ChatGPT", "Claude AI"]}, {"path_slug": "motive-employee-ai", "step_order": 5, "title_ar": "المرحلة 5: الأتمتة والذكاء في الشغل", "goal_ar": "تقليل المجهود اليدوي وربط التطبيقات تلقائياً", "content_summary": "ربط Excel بـ AI وبناء Workflows بسيطة عبر Zapier وMake", "duration": "1-2 يوم", "recommended_tools": ["Zapier", "Make", "Power Automate"]}, {"path_slug": "motive-employee-ai", "step_order": 6, "title_ar": "المرحلة 6: الاحتراف واتخاذ القرار", "goal_ar": "استخدام AI في تحليل البيانات وتوقع المبيعات والمخزون", "content_summary": "بناء Dashboards ذكية ودعم قرارات الإدارة", "duration": "2 يوم", "recommended_tools": ["Power BI", "Microsoft Copilot"]}, {"path_slug": "motive-employee-ai", "step_order": 7, "title_ar": "المرحلة 7: أخلاقيات وأمان البيانات", "goal_ar": "حماية بيانات الشركة والعملاء أثناء استخدام أدوات AI", "content_summary": "ما الذي يُسمح برفعه لـ AI وما يجب حجبه لحماية الخصوصية", "duration": "نصف يوم", "recommended_tools": ["Enterprise AI Policies"]}, {"path_slug": "erp-ai-mastery", "step_order": 1, "title_ar": "المرحلة 1: أساسيات البرمجة (Python + CS50)", "goal_ar": "بناء أساس برمجي قوي بلغة Python", "content_summary": "دراسة Python Programming وCS50 قبل الدخول في تطبيقات AI", "duration": "4 أسابيع", "recommended_tools": ["Python", "freeCodeCamp", "edX"]}, {"path_slug": "erp-ai-mastery", "step_order": 2, "title_ar": "المرحلة 2: أساسيات الذكاء الاصطناعي وتعلم الآلة", "goal_ar": "فهم Machine Learning وDeep Learning", "content_summary": "كورسات Andrew Ng وتخصص DeepLearning.AI", "duration": "6 أسابيع", "recommended_tools": ["Coursera", "DeepLearning.AI"]}, {"path_slug": "erp-ai-mastery", "step_order": 3, "title_ar": "المرحلة 3: تطوير تطبيقات AI متكاملة", "goal_ar": "ربط نماذج الذكاء الاصطناعي بواجهات Web", "content_summary": "Full Stack AI (Frontend + Backend + Deployment)", "duration": "4 أسابيع", "recommended_tools": ["FastAPI", "Udacity"]}, {"path_slug": "erp-ai-mastery", "step_order": 4, "title_ar": "المرحلة 4: قواعد البيانات وهندسة الأنظمة", "goal_ar": "تصميم قواعد بيانات قوية للأنظمة الكبيرة", "content_summary": "SQL وPostgreSQL وSystem Design", "duration": "3 أسابيع", "recommended_tools": ["PostgreSQL", "Supabase"]}, {"path_slug": "erp-ai-mastery", "step_order": 5, "title_ar": "المرحلة 5: أنظمة الـ ERP وOdoo", "goal_ar": "فهم معمارية الـ ERP وتطوير موديولات مخصصة", "content_summary": "ERP Systems Design & Odoo Development Bootcamp", "duration": "4 أسابيع", "recommended_tools": ["Odoo", "Python"]}, {"path_slug": "erp-ai-mastery", "step_order": 6, "title_ar": "المرحلة 6: مشاريع تطبيقية حقيقية", "goal_ar": "بناء تطبيقات ERP مدعومة بـ Generative AI", "content_summary": "بناء 12 مشروع عملي وتطبيقات Generative AI", "duration": "4 أسابيع", "recommended_tools": ["OpenAI API", "GitHub"]}], "prompts": [{"title_ar": "تقرير مبيعات أسبوعي احترافي", "category": "تقارير وإدارة", "department_slug": "sales", "resource_slug": "chatgpt", "prompt_text": "اعمل بصفتك مدير مبيعات محترف. حلل أرقام المبيعات التالية واكتب لي تقريراً أسبوعياً رسمياً يتضمن: 1) ملخص تنفيذي، 2) أفضل 3 منتجات/عملاء، 3) نقاط الضعف والتوصيات للأسبوع القادم في جدول منظم.", "use_case_note": "مثال عملي من كورس موظفي Motive (المرحلة 4)"}, {"title_ar": "رسالة تحصيل مستحقات محترمة وفعالة", "category": "مراسلات وتحصيل", "department_slug": "collections", "resource_slug": "chatgpt", "prompt_text": "اكتب رسالة بريد إلكتروني ورسالة واتساب قصيرة ومهذبة لتذكير عميل بفاتورة مستحقة رقم [رقم الفاتورة] بمبلغ [المبلغ] متأخرة منذ [عدد الأيام]، مع الحفاظ على علاقة عمل إيجابية وتوفير خيارات الدفع.", "use_case_note": "لقسم التحصيل والحسابات"}, {"title_ar": "تحليل ومراجعة عرض سعر ومقارنة الموردين", "category": "مشتريات وعقود", "department_slug": "procurement", "resource_slug": "claude-ai", "prompt_text": "قم بمراجعة عروض الأسعار المرفقة وقارن بين الموردين في جدول يشمل: السعر الإجمالي، شروط الدفع، مدة التوريد، الضمان، وأي بنود مخفية أو مخاطر يجب الانتباه لها قبل الترسية.", "use_case_note": "مثالي لـ Claude AI في الملفات الطويلة"}, {"title_ar": "معادلة Excel أو تحليل شيت مخزون", "category": "بيانات وExcel", "department_slug": "warehouse", "resource_slug": "microsoft-copilot", "prompt_text": "لدي جدول مخزون يحتوي على الأعمدة التالية: [أسماء الأعمدة]. أريد معادلة لحساب حد إعادة الطلب (Reorder Point) وتنبيه تلقائي للأصناف التي يقل رصيدها عن استهلاك 15 يوماً.", "use_case_note": "لقسم المخازن والحسابات"}]};
+    const DEFAULT_SUPABASE_URL = 'https://yrnhdwjyxyevdkzushuv.supabase.co';
+    const DEFAULT_SUPABASE_KEY = 'sb_publishable_2XyA6W50-rMNw6J7Ld5Uaw_WnqqkZJY';
+
+    const state = {
+      data: JSON.parse(JSON.stringify(SEED_DATA)),
+      activeTab: 'directory',
+      search: '',
+      category: 'all',
+      language: 'all',
+      typeFilter: 'all',
+      activeDept: SEED_DATA.departments[0]?.slug || 'sales',
+      promptSearch: '',
+      bookmarks: [],
+      completedSteps: [],
+      compareList: [],
+      supabaseClient: null,
+      isLiveSupabase: false,
+    };
+
+    function safeGetStorage(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>${msg}</span>`;
+      el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الأمر بنجاح!')).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ الأمر بنجاح!'); } catch (e) { showToast('تعذر النسخ التلقائي'); }
+      document.body.removeChild(ta);
+    }
+
+    function getFaviconUrl(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url);
+        return `https://www.google.com/s2/favicons?domain=${u.hostname}&sz=128`;
+      } catch (e) { return null; }
+    }
+
+    function getAvatarColors(slug) {
+      const palette = [
+        'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+        'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
+        'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
+        'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+        'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
+      ];
+      let sum = 0;
+      for (let i = 0; i < slug.length; i++) sum += slug.charCodeAt(i);
+      return palette[sum % palette.length];
+    }
+
+    async function initSupabaseFromStorage() {
+      const saved = safeGetStorage('mk_hub_sb_config', null);
+      const url = (saved && saved.url) ? saved.url : DEFAULT_SUPABASE_URL;
+      const key = (saved && saved.key) ? saved.key : DEFAULT_SUPABASE_KEY;
+      if (url && key) {
+        document.getElementById('input-sb-url').value = url;
+        document.getElementById('input-sb-key').value = key;
+        await connectSupabase(url, key, true);
+      }
+    }
+
+    async function connectSupabase(url, key, silent = false) {
+      if (!window.supabase || !window.supabase.createClient) {
+        if (!silent) showToast('مكتبة Supabase غير محملة');
+        return;
+      }
+      try {
+        const client = window.supabase.createClient(url, key);
+        const [cats, res, depts, deptRes, paths, steps, prompts] = await Promise.all([
+          client.from('categories').select('*').order('sort_order'),
+          client.from('resources').select('*'),
+          client.from('departments').select('*').order('sort_order'),
+          client.from('department_resources').select('*'),
+          client.from('learning_paths').select('*'),
+          client.from('path_steps').select('*').order('step_order'),
+          client.from('prompts').select('*'),
+        ]);
+        if (res.error) throw res.error;
+        if (res.data && res.data.length > 0) {
+          state.data = {
+            categories: cats.data || SEED_DATA.categories,
+            resources: res.data,
+            departments: depts.data || SEED_DATA.departments,
+            department_resources: deptRes.data || SEED_DATA.department_resources,
+            learning_paths: paths.data || SEED_DATA.learning_paths,
+            path_steps: steps.data || SEED_DATA.path_steps,
+            prompts: prompts.data || SEED_DATA.prompts,
+          };
+          state.supabaseClient = client;
+          state.isLiveSupabase = true;
+          safeSetStorage('mk_hub_sb_config', { url, key });
+          updateConnectionBadge();
+          populateCategorySelect();
+          renderAll();
+          if (!silent) showToast('تم الاتصال بـ Supabase بنجاح!');
+        }
+      } catch (err) {
+        state.isLiveSupabase = false;
+        updateConnectionBadge();
+        if (!silent) showToast('تعذر الاتصال بـ Supabase — تأكد من البيانات');
+      }
+    }
+
+    function updateConnectionBadge() {
+      const badge = document.getElementById('connection-badge');
+      if (state.isLiveSupabase) {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>متصل بـ Supabase</span>';
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 font-semibold';
+      } else {
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>بيانات محلية</span>';
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold';
+      }
+    }
+
+    function getCategoryName(slug) {
+      const found = state.data.categories.find(c => c.slug === slug);
+      return found ? found.name_ar : slug;
+    }
+
+    function getTypeBadge(type) {
+      const map = {
+        tool: { label: 'أداة ويب', icon: 'globe', cls: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
+        mobile_app: { label: 'موبايل', icon: 'smartphone', cls: 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
+        course: { label: 'كورس', icon: 'graduation-cap', cls: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
+        automation_tool: { label: 'أتمتة', icon: 'workflow', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
+      };
+      return map[type] || { label: type, icon: 'box', cls: 'bg-slate-100 text-slate-700' };
+    }
+
+    function renderStats() {
+      document.getElementById('stat-resources').textContent = state.data.resources.length;
+      document.getElementById('stat-departments').textContent = state.data.departments.length;
+      document.getElementById('stat-paths').textContent = state.data.learning_paths.length;
+      document.getElementById('stat-prompts').textContent = state.data.prompts.length;
+      document.getElementById('bookmark-count').textContent = state.bookmarks.length;
+      document.getElementById('bookmark-count-mobile').textContent = state.bookmarks.length;
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('filter-category');
+      const current = sel.value;
+      sel.innerHTML = '<option value="all">كل التصنيفات</option>';
+      state.data.categories.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.slug;
+        opt.textContent = c.name_ar;
+        sel.appendChild(opt);
+      });
+      sel.value = current || 'all';
+    }
+
+    function createResourceCard(r) {
+      const isBookmarked = state.bookmarks.includes(r.slug);
+      const isCompared = state.compareList.includes(r.slug);
+      const tBadge = getTypeBadge(r.resource_type);
+      const catName = getCategoryName(r.category_slug);
+      const favUrl = getFaviconUrl(r.web_url || r.android_url);
+      const initials = (r.title || 'AI').slice(0, 2).toUpperCase();
+      const avatarCls = getAvatarColors(r.slug);
+
+      const card = document.createElement('div');
+      card.className = 'group bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-emeraldBrand/60 hover:shadow-md transition-all duration-200';
+
+      card.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl border border-borderWarm dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                ${favUrl
+                  ? `<img src="${favUrl}" alt="${r.title}" class="w-7 h-7 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="hidden w-full h-full items-center justify-center font-latin font-bold text-xs ${avatarCls}">${initials}</span>`
+                  : `<span class="w-full h-full flex items-center justify-center font-latin font-bold text-xs ${avatarCls}">${initials}</span>`
+                }
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base leading-snug truncate group-hover:text-emeraldBrand transition-colors">${r.title}</h3>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${catName}${r.platform_name ? ' • ' + r.platform_name : ''}</div>
+              </div>
+            </div>
+            <button data-bookmark="${r.slug}" title="حفظ في شنطتي" class="p-2 rounded-xl border border-borderWarm dark:border-slate-700 ${isBookmarked ? 'bg-emeraldBrand text-white border-emeraldBrand' : 'bg-paper/60 dark:bg-slate-800 text-slate-400 hover:text-emeraldBrand'} transition shrink-0">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${tBadge.cls}">
+              <i data-lucide="${tBadge.icon}" class="w-3 h-3"></i>
+              <span>${tBadge.label}</span>
+            </span>
+            ${r.is_top_10 ? `<span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"><i data-lucide="crown" class="w-3 h-3"></i><span>Top ${r.top_10_rank || 10}</span></span>` : ''}
+            ${r.language === 'ar' || r.language === 'both' ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emeraldLight text-emeraldBrand font-semibold">يدعم العربية</span>` : ''}
+          </div>
+
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+            ${r.short_desc || 'أداة ذكاء اصطناعي متخصصة مصنفة ضمن دليل MK Hub.'}
+          </p>
+        </div>
+
+        <div class="pt-3 border-t border-borderWarm/70 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${r.web_url ? `<a href="${r.web_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink text-white dark:bg-emeraldBrand text-xs font-semibold hover:opacity-90 transition"><span>فتح الموقع</span><i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i></a>` : ''}
+            ${r.android_url ? `<a href="${r.android_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-xs font-semibold hover:border-emeraldBrand transition"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-purple-600 dark:text-purple-400"></i><span>تطبيق</span></a>` : ''}
+          </div>
+          <button data-compare="${r.slug}" class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1.5 rounded-xl border ${isCompared ? 'bg-emeraldLight border-emeraldBrand text-emeraldBrand dark:bg-emerald-900/30' : 'border-borderWarm dark:border-slate-700 text-slate-500 hover:text-ink dark:hover:text-white'} font-semibold transition">
+            <i data-lucide="${isCompared ? 'check' : 'scale'}" class="w-3.5 h-3.5"></i>
+            <span>${isCompared ? 'بالمقارنة' : 'قارن'}</span>
+          </button>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderDirectory() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.data.resources.filter(r => {
+        if (state.typeFilter === 'top10' && !r.is_top_10) return false;
+        if (state.typeFilter !== 'all' && state.typeFilter !== 'top10' && r.resource_type !== state.typeFilter) return false;
+        if (state.category !== 'all' && r.category_slug !== state.category) return false;
+        if (state.language !== 'all' && r.language !== state.language) return false;
+        if (q) {
+          const hay = `${r.title} ${r.short_desc || ''} ${r.platform_name || ''} ${getCategoryName(r.category_slug)}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('results-count').textContent = `عرض ${filtered.length} من ${state.data.resources.length}`;
+      const grid = document.getElementById('resources-grid');
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-14 bg-card dark:bg-slate-900 rounded-2xl border border-borderWarm dark:border-slate-800 text-slate-500">لا توجد نتائج مطابقة لبحثك. جرّب كلمات أخرى أو امسح الفلاتر.</div>`;
+      } else {
+        filtered.forEach(r => grid.appendChild(createResourceCard(r)));
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDepartments() {
+      const pills = document.getElementById('departments-pills');
+      pills.innerHTML = '';
+      state.data.departments.forEach(d => {
+        const active = d.slug === state.activeDept;
+        const count = state.data.department_resources.filter(m => m.department_slug === d.slug).length;
+        const btn = document.createElement('button');
+        btn.dataset.dept = d.slug;
+        btn.className = `shrink-0 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${active ? 'bg-emeraldBrand text-white shadow-sm' : 'bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand'}`;
+        btn.innerHTML = `
+          <span class="flex items-center gap-2">
+            <i data-lucide="${d.icon || 'briefcase'}" class="w-4 h-4"></i>
+            <span>${d.name_ar}</span>
+          </span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-white dark:bg-slate-900 text-slate-500'} font-latin">${count}</span>
+        `;
+        pills.appendChild(btn);
+      });
+
+      const dept = state.data.departments.find(d => d.slug === state.activeDept);
+      const mappings = state.data.department_resources.filter(m => m.department_slug === state.activeDept);
+      const detail = document.getElementById('department-detail');
+
+      if (!dept) { detail.innerHTML = ''; return; }
+
+      let html = `
+        <div class="bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-borderWarm dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-emeraldLight dark:bg-emerald-900/30 text-emeraldBrand flex items-center justify-center shrink-0">
+                <i data-lucide="${dept.icon || 'briefcase'}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">${dept.name_ar}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${dept.description || ''}</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-emeraldLight text-emeraldBrand font-semibold self-start">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+              <span>${mappings.length} أدوات موصى بها</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      `;
+
+      mappings.forEach(m => {
+        const res = state.data.resources.find(r => r.slug === m.resource_slug);
+        if (!res) return;
+        const link = res.web_url || res.android_url || '#';
+        const favUrl = getFaviconUrl(link);
+        html += `
+          <div class="p-4 rounded-xl bg-paper/70 dark:bg-slate-800/70 border border-borderWarm dark:border-slate-700 flex items-start justify-between gap-3 hover:border-emeraldBrand/60 transition">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-borderWarm dark:border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
+                ${favUrl ? `<img src="${favUrl}" alt="${res.title}" class="w-5 h-5 object-contain" />` : `<i data-lucide="sparkles" class="w-4 h-4 text-emeraldBrand"></i>`}
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm">${res.title}</span>
+                  ${m.is_mandatory ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-ink text-white dark:bg-emeraldBrand font-semibold">أساسي</span>' : ''}
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${m.use_case_ar}</p>
+              </div>
+            </div>
+            <a href="${link}" target="_blank" rel="noopener noreferrer" class="shrink-0 p-2 rounded-lg bg-white dark:bg-slate-900 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand text-ink dark:text-white transition" title="فتح">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        `;
+      });
+
+      html += '</div></div>';
+      detail.innerHTML = html;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPaths() {
+      const container = document.getElementById('paths-container');
+      container.innerHTML = '';
+
+      state.data.learning_paths.forEach(path => {
+        const steps = state.data.path_steps.filter(s => s.path_slug === path.slug).sort((a, b) => a.step_order - b.step_order);
+        const doneCount = steps.filter(s => state.completedSteps.includes(`${path.slug}:${s.step_order}`)).length;
+        const pct = steps.length ? Math.round((doneCount / steps.length) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm';
+
+        let stepsHtml = steps.map((s, idx) => {
+          const stepKey = `${path.slug}:${s.step_order}`;
+          const checked = state.completedSteps.includes(stepKey);
+          const toolsBadges = (s.recommended_tools || []).map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-borderWarm dark:border-slate-700 font-medium">${t}</span>`).join('');
+          return `
+            <div class="relative pr-8">
+              ${idx < steps.length - 1 ? `<div class="absolute right-3 top-8 bottom-[-14px] w-0.5 ${checked ? 'bg-emeraldBrand' : 'bg-borderWarm dark:bg-slate-700'}"></div>` : ''}
+              <div class="absolute right-0 top-3.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-latin ${checked ? 'bg-emeraldBrand text-white' : 'bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 text-slate-500'}">
+                ${checked ? '✓' : s.step_order}
+              </div>
+              <div class="p-4 rounded-xl border transition ${checked ? 'bg-emeraldLight/50 border-emeraldBrand/40 dark:bg-emerald-950/30' : 'bg-paper/70 dark:bg-slate-800/60 border-borderWarm dark:border-slate-700'}">
+                <div class="flex items-start justify-between gap-3">
+                  <label class="flex items-start gap-3 cursor-pointer flex-1">
+                    <input type="checkbox" data-step="${stepKey}" ${checked ? 'checked' : ''} class="mt-1 w-4 h-4 accent-emeraldBrand rounded" />
+                    <div>
+                      <div class="font-bold text-sm ${checked ? 'line-through text-slate-500' : ''}">${s.title_ar}</div>
+                      <div class="text-xs text-emeraldBrand font-semibold mt-0.5">${s.goal_ar || ''}</div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${s.content_summary || ''}</p>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-2.5">${toolsBadges}</div>
+                    </div>
+                  </label>
+                  ${s.duration ? `<span class="shrink-0 inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-borderWarm dark:border-slate-700 font-medium"><i data-lucide="clock" class="w-3 h-3 text-slate-400"></i>${s.duration}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-borderWarm dark:border-slate-800 pb-4">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="route" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">${path.title_ar}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${path.subtitle_ar || ''}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 bg-paper dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-borderWarm dark:border-slate-700">
+              <div>
+                <div class="text-xs font-bold text-emeraldBrand">${pct}% مكتمل (${doneCount}/${steps.length})</div>
+                <div class="w-40 h-2 bg-white dark:bg-slate-900 rounded-full overflow-hidden mt-1.5 border border-borderWarm dark:border-slate-700">
+                  <div class="h-full bg-emeraldBrand transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3.5">${stepsHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPrompts() {
+      const q = state.promptSearch.trim().toLowerCase();
+      const filtered = state.data.prompts.filter(p => {
+        if (!q) return true;
+        return `${p.title_ar} ${p.category} ${p.prompt_text} ${p.use_case_note || ''}`.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('prompts-grid');
+      grid.innerHTML = '';
+      filtered.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-card dark:bg-slate-900 border border-borderWarm dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-3.5 shadow-sm hover:border-emeraldBrand/60 transition';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldLight text-emeraldBrand font-semibold">
+                <i data-lucide="tag" class="w-3 h-3"></i>
+                <span>${p.category}</span>
+              </span>
+              ${p.resource_slug ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-paper dark:bg-slate-800 text-slate-500 font-latin">${p.resource_slug}</span>` : ''}
+            </div>
+            <h3 class="font-bold text-base">${p.title_ar}</h3>
+            <div class="p-3.5 rounded-xl bg-paper dark:bg-slate-800/90 border border-borderWarm dark:border-slate-700 text-xs leading-relaxed text-slate-700 dark:text-slate-200">${p.prompt_text}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-borderWarm/60 dark:border-slate-800">
+            <span class="text-[11px] text-slate-400">${p.use_case_note || ''}</span>
+            <button data-copy-idx="${idx}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-ink text-white dark:bg-emeraldBrand text-xs font-semibold hover:opacity-90 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>نسخ الأمر</span>
+            </button>
+          </div>
+        `;
+        card.querySelector(`[data-copy-idx="${idx}"]`).addEventListener('click', () => copyText(p.prompt_text));
+        grid.appendChild(card);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderBookmarks() {
+      const grid = document.getElementById('bookmarks-grid');
+      const items = state.data.resources.filter(r => state.bookmarks.includes(r.slug));
+      grid.innerHTML = '';
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-14 bg-card dark:bg-slate-900 rounded-2xl border border-borderWarm dark:border-slate-800 text-slate-500">لم تحفظ أي أدوات أو كورسات بعد. اضغط على أيقونة الحفظ في الموسوعة لإضافتها هنا.</div>`;
+      } else {
+        items.forEach(r => grid.appendChild(createResourceCard(r)));
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCompareBar() {
+      const bar = document.getElementById('compare-bar');
+      if (state.compareList.length === 0) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('compare-count').textContent = state.compareList.length;
+      const names = state.compareList.map(slug => state.data.resources.find(r => r.slug === slug)?.title || slug).join(' • ');
+      document.getElementById('compare-names').textContent = names;
+    }
+
+    function openCompareModal() {
+      const items = state.compareList.map(slug => state.data.resources.find(r => r.slug === slug)).filter(Boolean);
+      const container = document.getElementById('compare-table-container');
+      if (items.length === 0) return;
+      container.innerHTML = `<table class="w-full text-right text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-borderWarm dark:border-slate-700">
+            <th class="p-3 text-slate-500 font-semibold">وجه المقارنة</th>
+            ${items.map(i => `<th class="p-3 font-bold text-base">${i.title}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-borderWarm/60 dark:divide-slate-800">
+          <tr><td class="p-3 font-semibold text-slate-500">النوع</td>${items.map(i => `<td class="p-3">${getTypeBadge(i.resource_type).label}</td>`).join('')}</tr>
+          <tr><td class="p-3 font-semibold text-slate-500">التصنيف</td>${items.map(i => `<td class="p-3">${getCategoryName(i.category_slug)}</td>`).join('')}</tr>
+          <tr><td class="p-3 font-semibold text-slate-500">الاستخدام الرئيسي</td>${items.map(i => `<td class="p-3 text-xs leading-relaxed">${i.short_desc || '-'}</td>`).join('')}</tr>
+          <tr><td class="p-3 font-semibold text-slate-500">تطبيق موبايل</td>${items.map(i => `<td class="p-3">${i.android_url ? 'متوفر (Android)' : 'ويب / ديسكتوب'}</td>`).join('')}</tr>
+          <tr><td class="p-3 font-semibold text-slate-500">الرابط</td>${items.map(i => `<td class="p-3">${i.web_url ? `<a href="${i.web_url}" target="_blank" rel="noopener noreferrer" class="text-emeraldBrand font-semibold underline">فتح الموقع</a>` : (i.android_url ? `<a href="${i.android_url}" target="_blank" rel="noopener noreferrer" class="text-emeraldBrand font-semibold underline">متجر التطبيقات</a>` : '-')}</td>`).join('')}</tr>
+        </tbody>
+      </table>`;
+      document.getElementById('modal-compare').classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (btn.closest('#desktop-nav')) {
+          btn.className = isActive
+            ? 'nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-ink text-white dark:bg-emeraldBrand'
+            : 'nav-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-ink';
+        } else {
+          btn.className = isActive
+            ? 'nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-ink text-white dark:bg-emeraldBrand'
+            : 'nav-tab shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-borderWarm dark:border-slate-700';
+        }
+      });
+      if (tabName === 'bookmarks') renderBookmarks();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderDirectory();
+      renderDepartments();
+      renderPaths();
+      renderPrompts();
+      renderBookmarks();
+      renderCompareBar();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      state.bookmarks = safeGetStorage('mk_hub_bookmarks', []);
+      state.completedSteps = safeGetStorage('mk_hub_steps', []);
+
+      const savedTheme = safeGetStorage('mk_hub_theme', 'light');
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+
+      populateCategorySelect();
+      renderAll();
+      initSupabaseFromStorage();
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        safeSetStorage('mk_hub_theme', isDark ? 'dark' : 'light');
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderDirectory();
+      });
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        state.category = e.target.value;
+        renderDirectory();
+      });
+      document.getElementById('filter-language').addEventListener('change', (e) => {
+        state.language = e.target.value;
+        renderDirectory();
+      });
+      document.querySelectorAll('.type-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.typeFilter = chip.dataset.type;
+          document.querySelectorAll('.type-chip').forEach(c => {
+            const active = c.dataset.type === state.typeFilter;
+            c.className = active
+              ? 'type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-emeraldBrand transition'
+              : 'type-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper dark:bg-slate-800 border border-borderWarm dark:border-slate-700 hover:border-emeraldBrand transition';
+          });
+          renderDirectory();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-bookmark]');
+        if (bmBtn) {
+          const slug = bmBtn.dataset.bookmark;
+          if (state.bookmarks.includes(slug)) {
+            state.bookmarks = state.bookmarks.filter(s => s !== slug);
+            showToast('تمت الإزالة من شنطتك');
+          } else {
+            state.bookmarks.push(slug);
+            showToast('تم الحفظ في شنطتك');
+          }
+          safeSetStorage('mk_hub_bookmarks', state.bookmarks);
+          renderStats();
+          renderDirectory();
+          if (state.activeTab === 'bookmarks') renderBookmarks();
+          return;
+        }
+
+        const cmpBtn = e.target.closest('[data-compare]');
+        if (cmpBtn) {
+          const slug = cmpBtn.dataset.compare;
+          if (state.compareList.includes(slug)) {
+            state.compareList = state.compareList.filter(s => s !== slug);
+          } else {
+            if (state.compareList.length >= 3) { showToast('الحد الأقصى للمقارنة 3 أدوات'); return; }
+            state.compareList.push(slug);
+          }
+          renderCompareBar();
+          renderDirectory();
+          return;
+        }
+
+        const deptBtn = e.target.closest('[data-dept]');
+        if (deptBtn) {
+          state.activeDept = deptBtn.dataset.dept;
+          renderDepartments();
+          return;
+        }
+
+        const closeModal = e.target.closest('[data-close-modal]');
+        if (closeModal) {
+          document.getElementById(closeModal.dataset.closeModal).classList.add('hidden');
+        }
+      });
+
+      document.getElementById('paths-container').addEventListener('change', (e) => {
+        if (e.target.matches('[data-step]')) {
+          const key = e.target.dataset.step;
+          if (e.target.checked) {
+            if (!state.completedSteps.includes(key)) state.completedSteps.push(key);
+          } else {
+            state.completedSteps = state.completedSteps.filter(k => k !== key);
+          }
+          safeSetStorage('mk_hub_steps', state.completedSteps);
+          renderPaths();
+        }
+      });
+
+      document.getElementById('prompt-search').addEventListener('input', (e) => {
+        state.promptSearch = e.target.value;
+        renderPrompts();
+      });
+
+      document.getElementById('btn-clear-bookmarks').addEventListener('click', () => {
+        state.bookmarks = [];
+        safeSetStorage('mk_hub_bookmarks', []);
+        renderStats();
+        renderBookmarks();
+        renderDirectory();
+        showToast('تم مسح شنطة الأدوات');
+      });
+
+      document.getElementById('btn-open-compare').addEventListener('click', openCompareModal);
+      document.getElementById('btn-clear-compare').addEventListener('click', () => {
+        state.compareList = [];
+        renderCompareBar();
+        renderDirectory();
+      });
+
+      document.getElementById('btn-open-supabase').addEventListener('click', () => {
+        document.getElementById('modal-supabase').classList.remove('hidden');
+      });
+      document.getElementById('btn-open-submit').addEventListener('click', () => {
+        document.getElementById('modal-submit').classList.remove('hidden');
+      });
+
+      document.getElementById('supabase-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = document.getElementById('input-sb-url').value.trim();
+        const key = document.getElementById('input-sb-key').value.trim();
+        await connectSupabase(url, key, false);
+        document.getElementById('modal-supabase').classList.add('hidden');
+      });
+
+      document.getElementById('btn-reset-sb').addEventListener('click', () => {
+        safeSetStorage('mk_hub_sb_config', null);
+        state.supabaseClient = null;
+        state.isLiveSupabase = false;
+        state.data = JSON.parse(JSON.stringify(SEED_DATA));
+        updateConnectionBadge();
+        populateCategorySelect();
+        renderAll();
+        document.getElementById('modal-supabase').classList.add('hidden');
+        showToast('تمت العودة للوضع المحلي');
+      });
+
+      document.getElementById('submit-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          suggested_name: document.getElementById('sub-name').value.trim(),
+          url: document.getElementById('sub-url').value.trim(),
+          resource_type: document.getElementById('sub-type').value,
+          notes: document.getElementById('sub-notes').value.trim(),
+        };
+        if (state.isLiveSupabase && state.supabaseClient) {
+          try {
+            const { error } = await state.supabaseClient.from('submissions').insert([payload]);
+            if (error) throw error;
+            showToast('تم إرسال اقتراحك إلى Supabase بنجاح!');
+          } catch (err) {
+            showToast('حدث خطأ أثناء الإرسال إلى Supabase');
+          }
+        } else {
+          showToast('تم حفظ اقتراحك محلياً');
+        }
+        e.target.reset();
+        document.getElementById('modal-submit').classList.add('hidden');
+      });
+
+      // =====================================================================
+      // Smart Chatbot Logic
+      // =====================================================================
+      const chatWin = document.getElementById('chat-window');
+      const chatMsgs = document.getElementById('chat-messages');
+      let chatInitialized = false;
+
+      function appendChatBubble(sender, htmlContent) {
+        const wrap = document.createElement('div');
+        wrap.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = sender === 'user'
+          ? 'max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-ink text-white dark:bg-emeraldBrand leading-relaxed'
+          : 'max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-card dark:bg-slate-800 border border-borderWarm dark:border-slate-700 leading-relaxed space-y-2';
+        bubble.innerHTML = htmlContent;
+        wrap.appendChild(bubble);
+        chatMsgs.appendChild(wrap);
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function initChatGreeting() {
+        if (chatInitialized) return;
+        chatInitialized = true;
+        appendChatBubble('bot', `
+          <div class="font-bold text-emeraldBrand">أهلاً بك في MK Hub! 👋</div>
+          <div>قولي <strong>مجال شغلك أو احتياجك</strong> (مثلاً: محاسبة، مبيعات، أتمتة، تصميم، أو تعلم من الصفر)، وهارشحلك أفضل الأدوات والكورسات فوراً أو أوصلك بـ <strong>مينا كريم</strong> لتنفيذ شغلك.</div>
+        `);
+      }
+
+      function handleChatQuery(text) {
+        const q = text.trim();
+        if (!q) return;
+        appendChatBubble('user', q);
+
+        const ql = q.toLowerCase();
+        const waMsg = encodeURIComponent(`أهلاً مينا كريم، بتواصل معاك من شات MK Hub بخصوص: ${q}`);
+        const waLink = `https://wa.me/201141877456?text=${waMsg}`;
+
+        // Keyword matching for departments & tools
+        const intentMap = [
+          { keys: ['حساب', 'محاسب', 'مالي', 'excel', 'اكسل', 'إكسل', 'قيود', 'فواتير', 'ميزاني'], dept: 'accounting', label: 'المحاسبة والمالية' },
+          { keys: ['مبيع', 'عميل', 'عملاء', 'عروض أسعار', 'سيلز'], dept: 'sales', label: 'المبيعات' },
+          { keys: ['مشتري', 'مورد'], dept: 'procurement', label: 'المشتريات' },
+          { keys: ['مخز', 'جرد'], dept: 'warehouse', label: 'المخازن' },
+          { keys: ['تحصيل', 'مديوني'], dept: 'collections', label: 'التحصيل' },
+          { keys: ['hr', 'موارد بشري', 'توظيف', 'سي في', 'cv'], dept: 'hr', label: 'الموارد البشرية' },
+          { keys: ['تسويق', 'ماركت', 'بوست', 'صور', 'فيديو', 'تصميم', 'اعلان'], dept: 'marketing', label: 'التسويق والتصميم' },
+        ];
+
+        const matchedDept = intentMap.find(m => m.keys.some(k => ql.includes(k)));
+        let recs = [];
+
+        if (matchedDept) {
+          const maps = state.data.department_resources.filter(dr => dr.department_slug === matchedDept.dept);
+          recs = maps.map(m => state.data.resources.find(r => r.slug === m.resource_slug)).filter(Boolean).slice(0, 4);
+        }
+
+        // Also search directly in resources
+        const words = ql.split(/\s+/).filter(w => w.length > 2);
+        const directMatches = state.data.resources.filter(r => {
+          const hay = `${r.title} ${r.short_desc || ''} ${getCategoryName(r.category_slug)}`.toLowerCase();
+          return words.some(w => hay.includes(w));
+        }).slice(0, 4);
+
+        const combined = [...recs];
+        directMatches.forEach(d => {
+          if (!combined.find(c => c.slug === d.slug)) combined.push(d);
+        });
+        const finalRecs = combined.slice(0, 4);
+
+        const wantsService = ['شغل', 'مشروع', 'تنفيذ', 'تواصل', 'مينا', 'استشار', 'تطوير', 'سيستم', 'erp', 'موقع', 'تطبيق', 'أتمت'].some(k => ql.includes(k));
+
+        setTimeout(() => {
+          let reply = '';
+          if (finalRecs.length > 0) {
+            reply += `<div class="font-bold">${matchedDept ? `أفضل ترشيحات ${matchedDept.label}:` : 'دي أنسب الأدوات والكورسات لاحتياجك:'}</div>`;
+            reply += `<div class="space-y-1.5">`;
+            finalRecs.forEach(r => {
+              const link = r.web_url || r.android_url || '#';
+              reply += `<div class="p-2 rounded-xl bg-paper dark:bg-slate-900 border border-borderWarm dark:border-slate-700 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-xs truncate">${r.title}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${r.short_desc || getCategoryName(r.category_slug)}</div>
+                </div>
+                <a href="${link}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-1 rounded-lg bg-ink text-white dark:bg-emeraldBrand text-[10px] font-semibold">فتح</a>
+              </div>`;
+            });
+            reply += `</div>`;
+          } else {
+            reply += `<div>أهلاً بك! نقدر نساعدك سواء بأدوات مجانية من الموسوعة أو ببناء نظام مخصص لشغلك.</div>`;
+          }
+
+          reply += `
+            <div class="pt-2 border-t border-borderWarm/70 dark:border-slate-700 space-y-1.5">
+              <div class="text-[11px] text-slate-500 dark:text-slate-300">${wantsService ? 'عندك شغل أو مشروع محتاج تنفيذه؟ تواصل مباشرة مع مينا كريم:' : 'محتاج مساعدة متخصصة أو تنفيذ لشركتك؟'}</div>
+              <div class="flex flex-wrap gap-1.5">
+                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-[11px] font-bold">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  <span>تواصل واتساب مع مينا كريم</span>
+                </a>
+                <a href="https://mshubdigital.com/en/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-paper dark:bg-slate-900 border border-borderWarm dark:border-slate-700 text-[11px] font-semibold">
+                  <span>خدمات MS.HUB</span>
+                </a>
+              </div>
+            </div>
+          `;
+          appendChatBubble('bot', reply);
+        }, 250);
+      }
+
+      const launcherWrap = document.getElementById('chat-launcher-wrap');
+      const restoreBtn = document.getElementById('btn-restore-chat');
+      const hideLauncherBtn = document.getElementById('btn-hide-chat-launcher');
+      let wasDragged = false;
+
+      // Restore saved visibility / position
+      if (safeGetStorage('mk_hub_chat_hidden', false)) {
+        launcherWrap.classList.add('hidden');
+        restoreBtn.classList.remove('hidden');
+      }
+      const savedPos = safeGetStorage('mk_hub_chat_pos', null);
+      if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+        launcherWrap.style.left = Math.min(Math.max(8, savedPos.left), window.innerWidth - 160) + 'px';
+        launcherWrap.style.top = Math.min(Math.max(8, savedPos.top), window.innerHeight - 70) + 'px';
+        launcherWrap.style.bottom = 'auto';
+      }
+
+      // Pointer Drag Logic (Mouse + Touch)
+      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+      launcherWrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#btn-hide-chat-launcher')) return;
+        dragging = true;
+        wasDragged = false;
+        const rect = launcherWrap.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        launcherWrap.style.cursor = 'grabbing';
+        launcherWrap.setPointerCapture(e.pointerId);
+      });
+
+      launcherWrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) wasDragged = true;
+        if (wasDragged) {
+          const newLeft = Math.min(Math.max(8, origLeft + dx), window.innerWidth - launcherWrap.offsetWidth - 8);
+          const newTop = Math.min(Math.max(8, origTop + dy), window.innerHeight - launcherWrap.offsetHeight - 8);
+          launcherWrap.style.left = newLeft + 'px';
+          launcherWrap.style.top = newTop + 'px';
+          launcherWrap.style.bottom = 'auto';
+        }
+      });
+
+      launcherWrap.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        launcherWrap.style.cursor = 'grab';
+        if (wasDragged) {
+          const rect = launcherWrap.getBoundingClientRect();
+          safeSetStorage('mk_hub_chat_pos', { left: rect.left, top: rect.top });
+        }
+      });
+
+      function openChatWindow() {
+        chatWin.classList.toggle('hidden');
+        if (!chatWin.classList.contains('hidden')) initChatGreeting();
+      }
+
+      document.getElementById('btn-toggle-chat').addEventListener('click', () => {
+        if (wasDragged) { wasDragged = false; return; }
+        openChatWindow();
+      });
+
+      document.getElementById('btn-hero-chat').addEventListener('click', () => {
+        chatWin.classList.remove('hidden');
+        initChatGreeting();
+      });
+
+      hideLauncherBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        launcherWrap.classList.add('hidden');
+        chatWin.classList.add('hidden');
+        restoreBtn.classList.remove('hidden');
+        safeSetStorage('mk_hub_chat_hidden', true);
+      });
+
+      restoreBtn.addEventListener('click', () => {
+        restoreBtn.classList.add('hidden');
+        launcherWrap.classList.remove('hidden');
+        safeSetStorage('mk_hub_chat_hidden', false);
+      });
+      document.getElementById('btn-close-chat').addEventListener('click', () => {
+        chatWin.classList.add('hidden');
+      });
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chat-input');
+        handleChatQuery(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('[data-chat-q]').forEach(btn => {
+        btn.addEventListener('click', () => handleChatQuery(btn.dataset.chatQ));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
